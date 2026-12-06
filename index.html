@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தமிழ் சொல்வளம்</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;font-family:Arial,sans-serif;color:#243b31}
+.container{max-width:950px;margin:auto;padding:20px}
+header{background:#174b3a;color:white;text-align:center;padding:35px 15px;border-radius:16px}
+header h1{font-size:36px}
+.hero,.content{background:white;padding:25px;margin-top:22px;border-radius:14px;box-shadow:0 3px 12px #0001}
+input,select{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#176044;color:white;padding:13px 22px;border:0;border-radius:8px;cursor:pointer}
+.word{padding:15px;margin:10px 0;background:#eef5ef;border-left:4px solid #176044;border-radius:8px}
+.word h3{color:#176044;margin:0}
+footer{text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>தமிழ் சொல்வளம்</h1>
+<p>நம் தமிழ் • நம் ஊர் • நம் அடையாளம்</p>
+<p>தமிழ் வட்டார மொழிகளைப் பாதுகாப்போம்!</p>
+</header>
+
+<section class="hero">
+<h2>தமிழின் வேர்களைத் தேடுவோம்!</h2>
+<p>தமிழ்நாட்டின் வட்டாரச் சொற்களை ஒரே இடத்தில் அறிந்து பாதுகாப்போம்.</p>
+<input id="search" placeholder="தமிழ் சொல்லைத் தேடுங்கள்...">
+</section>
+
+<section class="content">
+<h2>மாவட்டங்களைத் தேர்வு செய்க</h2>
+<select id="district">
+<option value="">அனைத்து மாவட்டங்களும்</option>
+<option>மதுரை</option>
+<option>திருநெல்வேலி</option>
+<option>கோயம்புத்தூர்</option>
+<option>சென்னை</option>
+</select>
+<h2>தமிழ் வட்டாரச் சொற்கள்</h2>
+<div id="wordList"></div>
+</section>
+
+<section class="content">
+<h2>புதிய சொல்லைச் சேர்க்கவும்</h2>
+<input id="newWord" placeholder="தமிழ் சொல்">
+<input id="meaning" placeholder="சொல்லின் பொருள்">
+<select id="newDistrict">
+<option value="">மாவட்டம் தேர்வு செய்க</option>
+<option>மதுரை</option>
+<option>திருநெல்வேலி</option>
+<option>கோயம்புத்தூர்</option>
+<option>சென்னை</option>
+</select>
+<button id="addButton">சொல்லைச் சேர்க்கவும்</button>
+<p id="message"></p>
+</section>
+
+<footer>
+<h3>தமிழ் வாழ்க! தமிழ் வளர்க!</h3>
+<p>Tamil Solvalam | Digital Tamil Heritage</p>
+</footer>
+</div>
+
+<script>
+let words=[
+{word:"அம்மா",meaning:"தாய்",district:"மதுரை"},
+{word:"அப்பா",meaning:"தந்தை",district:"சென்னை"},
+{word:"குட்டி",meaning:"சிறியவர்",district:"திருநெல்வேலி"},
+{word:"மக்கா",meaning:"நண்பரை அழைக்கும் சொல்",district:"மதுரை"},
+{word:"பையன்",meaning:"சிறுவன்",district:"கோயம்புத்தூர்"}
+];
+
+function displayWords(){
+let search=document.getElementById("search").value.trim();
+let district=document.getElementById("district").value;
+let result=words.filter(item=>
+(item.word.includes(search)||item.meaning.includes(search))&&
+(!district||item.district===district)
+);
+let list=document.getElementById("wordList");
+list.replaceChildren();
+if(!result.length){
+list.textContent="சொற்கள் கிடைக்கவில்லை.";
+return;
+}
+result.forEach(item=>{
+let card=document.createElement("div");
+card.className="word";
+let title=document.createElement("h3");
+title.textContent=item.word;
+let meaning=document.createElement("p");
+meaning.textContent=item.meaning;
+let area=document.createElement("small");
+area.textContent="மாவட்டம்: "+item.district;
+card.append(title,meaning,area);
+list.append(card);
+});
+}
+
+function addWord(){
+let word=document.getElementById("newWord").value.trim();
+let meaning=document.getElementById("meaning").value.trim();
+let district=document.getElementById("newDistrict").value;
+let message=document.getElementById("message");
+if(!word||!meaning||!district){
+message.textContent="அனைத்து விவரங்களையும் நிரப்பவும்!";
+return;
+}
+words.push({word,meaning,district});
+message.textContent="புதிய சொல் சேர்க்கப்பட்டது!";
+document.getElementById("newWord").value="";
+document.getElementById("meaning").value="";
+displayWords();
+}
+
+document.getElementById("search").addEventListener("input",displayWords);
+document.getElementById("district").addEventListener("change",displayWords);
+document.getElementById("addButton").addEventListener("click",addWord);
+displayWords();
+</script>
+</body>
+</html>
